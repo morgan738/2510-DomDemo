@@ -67,11 +67,26 @@ function render() {
 
 render();
 
-const i = setInterval(() => {
+let i = setInterval(() => {
   const newShape = randomShape();
   shapes.push(newShape);
   render();
-  if (shapes.length === 20) {
+  /* if (shapes.length === 20) {
     clearInterval(i);
-  }
+  } */
 }, 500);
+
+const startButton = document.querySelector(".startButton");
+const stopButton = document.querySelector(".stopButton");
+
+startButton.addEventListener("click", () => {
+  i = setInterval(() => {
+    const newShape = randomShape();
+    shapes.push(newShape);
+    render();
+  }, 500);
+});
+
+stopButton.addEventListener("click", () => {
+  clearInterval(i);
+});
